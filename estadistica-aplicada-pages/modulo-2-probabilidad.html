@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modulo II | Probabilidad</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">Σ</span><span>Estadistica aplicada</span></a>
+      <nav class="nav-links" aria-label="Modulos">
+        <a href="modulo-1-descriptiva.html">I Descriptiva</a>
+        <a aria-current="page" href="modulo-2-probabilidad.html">II Probabilidad</a>
+        <a href="modulo-3-inferencia.html">III Inferencia</a>
+        <a href="modulo-4-modelos.html">IV Modelos</a>
+      </nav>
+    </header>
+
+    <section class="page-heading">
+      <p class="eyebrow">Modulo II</p>
+      <h1>Conceptos de probabilidad y reglas basicas</h1>
+      <p class="lead">La probabilidad formaliza la incertidumbre: define eventos, variables aleatorias, distribuciones y actualizacion de creencias con evidencia.</p>
+    </section>
+
+    <main class="module-shell">
+      <article class="article">
+        <section class="topic-block">
+          <h2>Variables aleatorias</h2>
+          <p>Una variable aleatoria asigna valores numericos a resultados inciertos. Las discretas toman valores contables; las continuas se describen por densidades e intervalos.</p>
+          <h3>Distribuciones frecuentes</h3>
+          <p>La binomial modela exitos en ensayos independientes, Poisson cuenta ocurrencias en un intervalo y la normal aproxima fenomenos acumulativos o medias muestrales.</p>
+          <ul class="formula-list">
+            <li>Binomial exacta: =BINOM.DIST(k,n,p,FALSE)</li>
+            <li>Poisson exacta: =POISSON.DIST(k,lambda,FALSE)</li>
+            <li>Normal acumulada: =NORM.DIST(x,media,desv,TRUE)</li>
+          </ul>
+        </section>
+
+        <section class="topic-block">
+          <h2>Teorema de Bayes</h2>
+          <p>Bayes actualiza la probabilidad de una hipotesis A cuando aparece evidencia B. Es esencial para diagnostico, clasificacion, riesgo crediticio y evaluacion de modelos.</p>
+          <ul class="formula-list">
+            <li>P(A|B)=P(B|A)P(A)/P(B)</li>
+            <li>Con dos estados: P(B)=P(B|A)P(A)+P(B|no A)P(no A)</li>
+          </ul>
+          <p><a class="code-link" href="python/02_probabilidad.py">python/02_probabilidad.py</a></p>
+        </section>
+      </article>
+
+      <aside class="lab-panel" data-widget="probability">
+        <h2>Distribuciones y Bayes</h2>
+        <div class="segmented" role="tablist">
+          <button class="active" data-dist="binomial" type="button">Binomial</button>
+          <button data-dist="poisson" type="button">Poisson</button>
+          <button data-dist="normal" type="button">Normal</button>
+        </div>
+
+        <div data-dist-controls="binomial">
+          <div class="control-row">
+            <div><label for="bin-n">n</label><input id="bin-n" type="number" min="1" value="12"></div>
+            <div><label for="bin-p">p</label><input id="bin-p" type="number" min="0" max="1" step="0.01" value="0.35"></div>
+          </div>
+          <div class="field"><label for="bin-k">k</label><input id="bin-k" type="number" min="0" value="4"></div>
+        </div>
+
+        <div data-dist-controls="poisson" hidden>
+          <div class="control-row">
+            <div><label for="poi-lambda">lambda</label><input id="poi-lambda" type="number" min="0.1" step="0.1" value="3.5"></div>
+            <div><label for="poi-k">k</label><input id="poi-k" type="number" min="0" value="2"></div>
+          </div>
+        </div>
+
+        <div data-dist-controls="normal" hidden>
+          <div class="control-row">
+            <div><label for="norm-mu">media</label><input id="norm-mu" type="number" value="100"></div>
+            <div><label for="norm-sigma">desv.</label><input id="norm-sigma" type="number" min="0.1" value="15"></div>
+          </div>
+          <div class="field"><label for="norm-x">x</label><input id="norm-x" type="number" value="110"></div>
+        </div>
+
+        <p class="result-note" data-prob-output>-</p>
+        <div class="chart-frame"><canvas aria-label="Distribucion seleccionada"></canvas></div>
+
+        <h2>Bayes</h2>
+        <div class="control-row">
+          <div><label for="bayes-prior">P(A)</label><input id="bayes-prior" type="number" min="0" max="1" step="0.01" value="0.08"></div>
+          <div><label for="bayes-sens">P(B|A)</label><input id="bayes-sens" type="number" min="0" max="1" step="0.01" value="0.92"></div>
+        </div>
+        <div class="field"><label for="bayes-fp">P(B|no A)</label><input id="bayes-fp" type="number" min="0" max="1" step="0.01" value="0.12"></div>
+        <p class="result-note" data-bayes-output>-</p>
+      </aside>
+    </main>
+
+    <footer class="footer"><a href="index.html">Volver al inicio</a></footer>
+    <script src="assets/js/stats-core.js"></script>
+    <script src="assets/js/widgets.js"></script>
+  </body>
+</html>
+
